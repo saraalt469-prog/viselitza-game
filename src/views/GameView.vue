@@ -32,17 +32,14 @@ const categories = {
   ]
 }
 
-// алфавит
 const alphabet = 'QWERTYUIOPASDFGHJKLZXCVBNM'.split('')
 
-//сложность
 const difficultySettings = {
   легкий: { maxErrors: 8, showHint: true },
   средний: { maxErrors: 6, showHint: true },
   сложный: { maxErrors: 4, showHint: false }
 }
 
-//переменные
 const currentDifficulty = ref('средний')
 const currentCategory = ref('🍎 Фрукты')  // выбранная категория
 const currentWordObj = ref({ ...categories['🍎 Фрукты'][0] })
@@ -50,7 +47,6 @@ const guessedLetters = ref([])
 const errors = ref(0)
 const showHint = ref(false)
 
-//статистика
 const stats = ref({
   totalGames: 0,
   wins: 0,
@@ -58,7 +54,6 @@ const stats = ref({
   bestStreak: 0
 })
 
-// Загрузка статистики
 onMounted(() => {
   const savedStats = localStorage.getItem('hangmanStats')
   if (savedStats) {
@@ -101,16 +96,13 @@ const canShowHint = computed(() => {
   return difficultySettings[currentDifficulty.value].showHint
 })
 
-// Список категорий
 const categoryList = computed(() => Object.keys(categories))
 
-//случайное слово из категории
 const getRandomWordFromCategory = (categoryKey) => {
   const categoryWords = categories[categoryKey]
   return { ...categoryWords[Math.floor(Math.random() * categoryWords.length)] }
 }
 
-// Сменить категорию
 const changeCategory = (category) => {
   if (gameEnded.value) {
     updateStats(gameWon.value)
@@ -190,7 +182,6 @@ const resetStats = () => {
   <div class="game">
     <h1>Виселица</h1>
     
-    <!-- ========== СТАТИСТИКА ========== -->
     <div class="stats">
       <div class="stats-grid">
         <div class="stat-card">
@@ -215,7 +206,6 @@ const resetStats = () => {
       </button>
     </div>
     
-    <!-- ========== ВЫБОР КАТЕГОРИИ ========== -->
     <div class="category-selector">
       <h3>Выберите категорию:</h3>
       <div class="category-buttons">
@@ -245,11 +235,8 @@ const resetStats = () => {
     
   
     <img :src="`/images/hangman-${errors}.png`" alt="Виселица" class="gallows-img">
-    
-    <!-- Количество ошибок -->
     <p>Ошибок: {{ errors }} / {{ maxErrors }}</p>
     
-    <!--подсказка -->
     <div v-if="canShowHint" class="hint-section">
       <button @click="toggleHint" class="hint-btn">📖 Подсказка</button>
       <div v-if="showHint" class="hint-text">
@@ -257,14 +244,12 @@ const resetStats = () => {
       </div>
     </div>
     
-    <!-- Загаданное слово -->
     <div class="word">
       <span v-for="letter in maskedWord" :key="letter.id" class="letter">
         {{ letter.char }}
       </span>
     </div>
     
-    <!-- Сообщение о победе/поражении -->
     <div v-if="gameEnded" class="message">
       <h2>{{ message }}</h2>
       <p>Слово: {{ currentWord }}</p>
@@ -272,7 +257,6 @@ const resetStats = () => {
       <button @click="resetGame">Новая игра</button>
     </div>
     
-    <!-- Клавиатура -->
     <div v-if="!gameEnded" class="keyboard">
       <button 
         v-for="letter in alphabet" 
@@ -347,7 +331,6 @@ const resetStats = () => {
 .reset-stats-btn:hover {
   background: grey;
 }
-/* ========== КАТЕГОРИИ ========== */
 .category-selector {
   margin: 20px 0;
   padding: 15px;
@@ -380,7 +363,6 @@ const resetStats = () => {
   color: white;
 }
 
-/* ========== СЛОЖНОСТЬ ========== */
 .difficulty {
   margin: 20px 0;
   display: flex;
@@ -405,7 +387,6 @@ const resetStats = () => {
   color: white;
 }
 
-/* -------------------------- */
 .gallows-img {
   width: 300px;
   height: auto;
